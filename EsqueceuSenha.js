@@ -1,0 +1,136 @@
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  SafeAreaView,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Dimensions,
+} from "react-native";
+
+const { width } = Dimensions.get("window");
+
+export default function EsqueceuSenha({ navigation }) {
+  const [email, setEmail] = useState("");
+  const [erro, setErro] = useState("");
+
+  function validarEmail(email) {
+    return /\S+@\S+\.\S+/.test(email);
+  }
+
+  function enviarCodigo() {
+    if (!email) {
+      setErro("Digite seu e-mail");
+      return;
+    }
+
+    if (!validarEmail(email)) {
+      setErro("Digite um e-mail válido");
+      return;
+    }
+
+    setErro("");
+    navigation.navigate("CodigoVerificacao");
+  }
+
+  return (
+    <SafeAreaView style={styles.safe}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
+        <ScrollView contentContainerStyle={styles.scroll}>
+          <View style={styles.container}>
+            <Text style={styles.title}>Esqueceu sua senha?</Text>
+
+            <Text style={styles.subtitle}>
+              Informe seu e-mail e enviaremos um código.
+            </Text>
+
+            <TextInput
+              style={[styles.input, erro ? styles.inputErro : null]}
+              placeholder="Digite seu e-mail"
+              value={email}
+              onChangeText={(text) => {
+                setEmail(text);
+                setErro("");
+              }}
+              keyboardType="email-address"
+            />
+
+            {erro ? <Text style={styles.erroTexto}>{erro}</Text> : null}
+
+            <TouchableOpacity style={styles.button} onPress={enviarCodigo}>
+              <Text style={styles.buttonText}>Enviar código</Text>
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: "#fff" },
+
+  scroll: {
+    flexGrow: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  container: {
+    width: width < 400 ? "90%" : 360,
+  },
+
+  title: {
+    fontSize: 22,
+    fontWeight: "bold",
+    marginBottom: 10,
+  },
+
+  subtitle: {
+    fontSize: 14,
+    color: "#555",
+    marginBottom: 25,
+  },
+
+  input: {
+    height: 50,
+    backgroundColor: "#F2F2F2",
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    fontSize: 15,
+    borderWidth: 1,
+    borderColor: "#ddd",
+  },
+
+  inputErro: {
+    borderColor: "#C62828",
+  },
+
+  erroTexto: {
+    color: "#C62828",
+    fontSize: 13,
+    marginTop: 6,
+    marginBottom: 10,
+  },
+
+  button: {
+    height: 50,
+    backgroundColor: "#C62828",
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 10,
+  },
+
+  buttonText: {
+    color: "#fff",
+    fontWeight: "bold",
+  },
+});
