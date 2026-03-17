@@ -19,9 +19,17 @@ export default function Login({ navigation }) {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
 
+  const handleLogin = () => {
+    if (email === 'matheus.souza98@aluno.ce.gov.br' && senha === '123456') {
+      navigation.navigate('BemVindo');
+    } else {
+      alert('Seus dados estão incorretos');
+    }
+  };
+
   return (
     <SafeAreaView style={styles.safe}>
-      <KeyboardAvoidingView
+      <View
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
@@ -58,7 +66,7 @@ export default function Login({ navigation }) {
               onChangeText={setSenha}
             />
 
-            <TouchableOpacity style={styles.button}>
+            <TouchableOpacity style={styles.button} onPress={handleLogin}>
               <Text style={styles.buttonText}>Entrar</Text>
             </TouchableOpacity>
 
@@ -76,7 +84,7 @@ export default function Login({ navigation }) {
 
           </View>
         </ScrollView>
-      </KeyboardAvoidingView>
+      </View>
     </SafeAreaView>
   );
 }
@@ -153,7 +161,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    gap: 7, 
+    gap: 5, 
   },
 
   textSmall: {
