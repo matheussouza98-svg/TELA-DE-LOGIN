@@ -44,8 +44,16 @@ export default function EsqueceuSenha({ navigation }) {
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView contentContainerStyle={styles.scroll}>
-          <View style={styles.container}>
-            <Text style={styles.title}>Esqueceu sua senha?</Text>
+          <View style={styles.page}>
+            <TouchableOpacity
+              style={styles.backLink}
+              onPress={() => navigation.goBack()}
+            >
+              <Text style={styles.backLinkText}>{'<'} Voltar</Text>
+            </TouchableOpacity>
+
+            <View style={styles.container}>
+              <Text style={styles.title}>Esqueceu sua senha?</Text>
 
             <Text style={styles.subtitle}>
               Informe seu e-mail e enviaremos um código.
@@ -68,6 +76,7 @@ export default function EsqueceuSenha({ navigation }) {
               <Text style={styles.buttonText}>Enviar código</Text>
             </TouchableOpacity>
           </View>
+        </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -83,8 +92,27 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 
+  page: {
+    flex: 1,
+    width: "100%",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingTop: 70,
+  },
+
   container: {
     width: width < 400 ? "90%" : 360,
+  },
+
+  backLink: {
+    position: "absolute",
+    top: 16,
+    left: 16,
+    zIndex: 10,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    backgroundColor: "rgba(255,255,255,0.85)",
+    borderRadius: 8,
   },
 
   title: {
@@ -131,6 +159,12 @@ const styles = StyleSheet.create({
 
   buttonText: {
     color: "#fff",
+    fontWeight: "bold",
+  },
+
+  backLinkText: {
+    color: "#1976D2",
+    fontSize: 14,
     fontWeight: "bold",
   },
 });

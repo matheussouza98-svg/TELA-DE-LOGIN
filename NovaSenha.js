@@ -52,8 +52,16 @@ export default function NovaSenha({ navigation }) {
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView contentContainerStyle={styles.scroll}>
-          <View style={styles.container}>
-            <Text style={styles.title}>Nova Senha</Text>
+          <View style={styles.page}>
+            <TouchableOpacity
+              style={styles.backLink}
+              onPress={() => navigation.goBack()}
+            >
+              <Text style={styles.backLinkText}>{'<'} Voltar</Text>
+            </TouchableOpacity>
+
+            <View style={styles.container}>
+              <Text style={styles.title}>Nova Senha</Text>
 
             <TextInput
               style={[styles.input, erro ? styles.inputErro : null]}
@@ -83,6 +91,7 @@ export default function NovaSenha({ navigation }) {
               <Text style={styles.buttonText}>Redefinir senha</Text>
             </TouchableOpacity>
           </View>
+        </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -98,8 +107,27 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 
+  page: {
+    flex: 1,
+    width: "100%",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingTop: 70,
+  },
+
   container: {
     width: width < 400 ? "90%" : 360,
+  },
+
+  backLink: {
+    position: "absolute",
+    top: 16,
+    left: 16,
+    zIndex: 10,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    backgroundColor: "rgba(255,255,255,0.85)",
+    borderRadius: 8,
   },
 
   title: {
@@ -138,6 +166,12 @@ const styles = StyleSheet.create({
 
   buttonText: {
     color: "#fff",
+    fontWeight: "bold",
+  },
+
+  backLinkText: {
+    color: "#1976D2",
+    fontSize: 14,
     fontWeight: "bold",
   },
 });

@@ -83,12 +83,20 @@ export default function CodigoVerificacao({ navigation }) {
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView contentContainerStyle={styles.scroll}>
-          <View style={styles.container}>
-            <Text style={styles.title}>Código de Verificação</Text>
+          <View style={styles.page}>
+            <TouchableOpacity
+              style={styles.backLink}
+              onPress={() => navigation.goBack()}
+            >
+              <Text style={styles.backLinkText}>{'<'} Voltar</Text>
+            </TouchableOpacity>
 
-            <Text style={styles.subtitle}>
-              Digite o código enviado para seu e-mail
-            </Text>
+            <View style={styles.container}>
+              <Text style={styles.title}>Código de Verificação</Text>
+
+              <Text style={styles.subtitle}>
+                Digite o código enviado para seu e-mail
+              </Text>
 
             <View style={styles.codeContainer}>
               {codigo.map((value, index) => (
@@ -134,6 +142,7 @@ export default function CodigoVerificacao({ navigation }) {
               )}
             </View>
           </View>
+        </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -152,8 +161,27 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 
+  page: {
+    flex: 1,
+    width: "100%",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingTop: 70,
+  },
+
   container: {
     width: width < 400 ? "90%" : 360,
+  },
+
+  backLink: {
+    position: "absolute",
+    top: 16,
+    left: 16,
+    zIndex: 10,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    backgroundColor: "rgba(255,255,255,0.85)",
+    borderRadius: 8,
   },
 
   title: {
@@ -207,6 +235,12 @@ const styles = StyleSheet.create({
 
   buttonText: {
     color: "#fff",
+    fontWeight: "bold",
+  },
+
+  backLinkText: {
+    color: "#1976D2",
+    fontSize: 14,
     fontWeight: "bold",
   },
 
